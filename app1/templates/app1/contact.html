@@ -1,0 +1,96 @@
+
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="contact-card">
+
+            <div class="row g-0">
+
+                <div class="col-md-5">
+
+                    <div class="contact-left">
+
+                        <h2>Get In Touch</h2>
+
+                        <p> We'd love to hear from you. Have questions about our products? Feel free to contact us anytime. </p>
+                        <div class="contact-info">
+                            📍 Pune, Maharashtra
+                        </div>
+
+                        <div class="contact-info">
+                            📞 +91 9307XX00XX
+                        </div>
+
+                        <div class="contact-info">
+                            ✉️ shopify@gmail.com
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-7">
+
+                    <div class="contact-right">
+
+                        <h2>Send Message</h2>
+
+
+                        <div id="success-message" class="success-message" style="display: none;">
+                            ✅ Your message has been sent successfully!
+                        </div>
+
+                        <form class="contact-form" id="contactForm">
+
+                            <input type="text"
+                                   placeholder="Your Name"
+                                   required>
+
+                            <input type="email"
+                                   placeholder="Email Address"
+                                   required>
+
+                            <input type="text"
+                                   placeholder="Subject"
+                                   required>
+
+                            <textarea rows="6"
+                                      placeholder="Your Message"
+                                      required></textarea>
+
+                            <button type="submit">
+                                Send Message
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        document.getElementById("success-message").style.display = "block";
+
+        this.reset();
+    });
+</script>
+
+{% endblock %}
+```

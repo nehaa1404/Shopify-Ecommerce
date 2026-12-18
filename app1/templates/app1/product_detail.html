@@ -1,0 +1,289 @@
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<style>
+
+    .product-detail-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 30px;
+    }
+
+    .product-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+    }
+
+
+
+    .product-image-section {
+        background: #f8f8f8;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .product-image-section img {
+        width: 100%;
+        max-height: 550px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    /* PRODUCT INFO */
+
+    .product-info-section {
+        padding: 10px 0;
+    }
+
+    .product-name {
+        font-size: 34px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #222;
+    }
+
+    .rating {
+        display: inline-block;
+        background: #168a45;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .price {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 20px 0;
+        color: #111;
+    }
+
+    .tax-info {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .divider {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 25px 0;
+    }
+
+    .description {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    /* BUTTONS */
+
+    .product-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .add-cart-btn,
+    .buy-now-btn {
+        flex: 1;
+        padding: 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .add-cart-btn {
+        background: #ff9f00;
+        color: white;
+    }
+
+    .buy-now-btn {
+        background: #fb641b;
+        color: white;
+    }
+
+    .add-cart-btn:hover,
+    .buy-now-btn:hover {
+        opacity: 0.9;
+    }
+
+    /* FEATURES */
+
+    .product-features {
+        margin-top: 30px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 15px 0;
+        color: #444;
+    }
+
+    .feature-icon {
+        font-size: 22px;
+    }
+
+
+
+    @media (max-width: 768px) {
+
+        .product-detail {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .product-name {
+            font-size: 26px;
+        }
+
+        .price {
+            font-size: 28px;
+        }
+
+        .product-actions {
+            flex-direction: column;
+        }
+
+    }
+
+</style>
+
+
+<div class="product-detail-container">
+
+    <div class="product-detail">
+
+
+
+        <div class="product-image-section">
+
+            {% if product.image %}
+
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+
+            {% else %}
+
+                <p>No image available</p>
+
+            {% endif %}
+
+        </div>
+
+
+
+
+        <div class="product-info-section">
+
+            <h1 class="product-name">
+                {{ product.name }}
+            </h1>
+
+
+            <div class="rating">
+                ⭐ 4.5
+            </div>
+
+
+            <h2 class="price">
+                ₹{{ product.price }}
+            </h2>
+
+
+            <p class="tax-info">
+                Inclusive of all taxes
+            </p>
+
+
+            <hr class="divider">
+
+
+            {% if product.description %}
+
+                <h3>About this product</h3>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+            {% else %}
+
+                <p class="description">
+                    This is a high-quality product available
+                    from our store.
+                </p>
+
+            {% endif %}
+
+
+            <hr class="divider">
+
+
+
+
+
+<div class="product-actions">
+
+    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <button type="submit" class="add-cart-btn">
+            🛒 Add to Cart
+        </button>
+    </form>
+
+    <form method="POST" action="{% url 'buy_now' product.id %}">
+        {% csrf_token %}
+        <button type="submit" class="add-cart-btn">
+            ⚡️ Buy Now
+        </button>
+    </form>
+
+</div>
+
+
+
+
+
+            <div class="product-features">
+
+                <div class="feature">
+                    <span class="feature-icon">🚚</span>
+                    <span>Free delivery available</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">↩️</span>
+                    <span>Easy returns</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">🔒</span>
+                    <span>Secure payment</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">🛡️</span>
+                    <span>Quality checked products</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

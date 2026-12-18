@@ -1,0 +1,53 @@
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-heading">{{ category_name }}</h2>
+            <p class="small-heading">BROWSE PRODUCTS</p>
+        </div>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-md-4">
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.id %}">
+                        <div class="product-image">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p class="price">₹{{ product.price }}</p>
+
+                    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit">
+                            🛒 Add To Cart
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'add_to_wishlist' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="wishlist-home-btn">
+                            ❤️ Add to Wishlist
+                        </button>
+                    </form>
+
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center">
+                <p>No products found in this category.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

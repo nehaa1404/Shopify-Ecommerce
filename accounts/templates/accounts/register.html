@@ -1,0 +1,137 @@
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="auth-card">
+
+            <div class="row g-0">
+
+
+
+                <div class="col-md-5">
+
+                    <div class="auth-left">
+
+                        <h2>Join Shopify 🛍️</h2>
+
+                        <p>
+                            Create your account and discover
+                            a simple and enjoyable way to
+                            shop your favorite products.
+                        </p>
+
+                        <div class="auth-info">
+                            ✨ Create your personal account
+                        </div>
+
+                        <div class="auth-info">
+                            ❤️ Save products to your wishlist
+                        </div>
+
+                        <div class="auth-info">
+                            🛒 Manage your shopping cart
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="col-md-7">
+
+                    <div class="auth-right">
+
+                        <h2>Create Account</h2>
+
+                        {% if messages %}
+
+                            <div class="auth-messages">
+
+                                {% for message in messages %}
+
+                                    <div class="auth-message">
+                                        {{ message }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <form class="auth-form"
+                              method="POST">
+
+                            {% csrf_token %}
+
+
+                            <input
+                                type="text"
+                                name="username"
+                                placeholder="Username"
+                                maxlength="10"
+                                required
+                            >
+
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Email Address"
+                                required
+                            >
+
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Password"
+                                required
+                            >
+
+
+                            <input
+                                type="password"
+                                name="confirm_password"
+                                placeholder="Confirm Password"
+                                required
+                            >
+
+
+                            <button type="submit">
+                                Create Account
+                            </button>
+
+                        </form>
+
+
+                        <p class="auth-footer">
+
+                            Already have an account?
+
+                            <a href="{% url 'login' %}">
+                                Login
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

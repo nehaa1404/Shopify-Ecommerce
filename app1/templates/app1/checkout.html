@@ -1,0 +1,288 @@
+
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <h1 class="checkout-title">Checkout</h1>
+
+    <form method="POST" id="checkoutForm">
+        {% csrf_token %}
+
+        <div class="row">
+
+
+            <div class="col-lg-7">
+
+                <div class="checkout-card">
+
+                    <h3>Shipping Details</h3>
+
+                    <input type="text" name="name"
+                           placeholder="Full Name" required>
+
+                    <input type="email" name="email"
+                           placeholder="Email Address" required>
+
+                    <input type="text" name="phone"
+                           placeholder="Phone Number" required>
+
+                    <textarea name="address" rows="4"
+                              placeholder="Address" required></textarea>
+
+                    <input type="text" name="city"
+                           placeholder="City" required>
+
+                    <input type="text" name="pincode"
+                           placeholder="Pincode" required>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="col-lg-5">
+
+                <div class="checkout-card">
+
+                    <h3>Order Summary</h3>
+
+                    {% if buy_now_product %}
+
+                        <div class="summary-item">
+                            <span>{{ buy_now_product.name }}</span>
+                            <span>₹{{ buy_now_product.price }}</span>
+                        </div>
+
+                    {% else %}
+
+                        {% for item in cart_items %}
+
+                            <div class="summary-item">
+                                <span>
+                                    {{ item.product.name }}
+                                    × {{ item.quantity }}
+                                </span>
+
+                                <span>
+                                    ₹{{ item.product.price }}
+                                </span>
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                    <hr>
+
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+
+
+
+
+                    <h3 class="mt-4">Payment Method</h3>
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio"
+                                   name="payment_method"
+                                   value="cod"
+                                   required>
+                            Cash on Delivery
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio"
+                                   name="payment_method"
+                                   value="upi_demo">
+
+                            UPI Payment (Demo)
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio"
+                                   name="payment_method"
+                                   value="card_demo">
+
+                            Credit / Debit Card (Demo)
+                        </label>
+
+                    </div>
+
+
+
+
+                    <div id="upiSection" class="payment-details"
+                         style="display: none;">
+
+                        <hr>
+
+                        <h4>UPI Payment</h4>
+
+                        <p>Scan this demo QR code to simulate a payment.</p>
+
+                        <div class="text-center">
+
+                            <img
+                                src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=DEMO%40shopify"
+                                alt="Demo UPI QR Code"
+                                width="180"
+                                height="180"
+                                style="max-width: 100%;"
+                            >
+
+                            <p class="mt-2">
+                                <strong>Demo UPI ID:</strong>
+                                shopify@demo
+                            </p>
+
+                        </div>
+
+                        <small class="text-muted">
+                            This is a demonstration only. No real payment
+                            will be made.
+                        </small>
+
+                    </div>
+
+
+
+
+                    <div id="cardSection" class="payment-details"
+                         style="display: none;">
+
+                        <hr>
+
+                        <h4>Card Details (Demo)</h4>
+
+                        <label>Cardholder Name</label>
+                        <input type="text"
+                               id="cardName"
+                               placeholder="Name on card"
+                               autocomplete="off"
+                               disabled>
+
+                        <label>Card Number</label>
+                        <input type="text"
+                               id="cardNumber"
+                               placeholder="1234 5678 9012 3456"
+                               maxlength="19"
+                               inputmode="numeric"
+                               autocomplete="off"
+                               disabled>
+
+                        <div class="row">
+
+                            <div class="col-6">
+
+                                <label>Expiry Date</label>
+                                <input type="text"
+                                       id="cardExpiry"
+                                       placeholder="MM/YY"
+                                       maxlength="5"
+                                       autocomplete="off"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                <label>CVV</label>
+                                <input type="password"
+                                       id="cardCvv"
+                                       placeholder="123"
+                                       maxlength="3"
+                                       inputmode="numeric"
+                                       autocomplete="off"
+                                       disabled>
+
+                            </div>
+
+                        </div>
+
+                        <small class="text-muted">
+                            Use dummy details only. Never enter your real
+                            card information.
+                        </small>
+
+                    </div>
+
+
+                    <button type="submit" class="place-btn mt-3">
+                        Place Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const paymentOptions = document.querySelectorAll(
+        'input[name="payment_method"]'
+    );
+
+    const upiSection = document.getElementById("upiSection");
+    const cardSection = document.getElementById("cardSection");
+
+    const cardFields = cardSection.querySelectorAll("input");
+
+    function updatePaymentSection() {
+
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        const method = selected ? selected.value : "";
+
+        upiSection.style.display =
+            method === "upi_demo" ? "block" : "none";
+
+        cardSection.style.display =
+            method === "card_demo" ? "block" : "none";
+
+        cardFields.forEach(function (field) {
+            field.disabled = method !== "card_demo";
+            field.required = method === "card_demo";
+        });
+
+    }
+
+    paymentOptions.forEach(function (option) {
+        option.addEventListener("change", updatePaymentSection);
+    });
+
+    updatePaymentSection();
+
+});
+
+</script>
+
+{% endblock %}

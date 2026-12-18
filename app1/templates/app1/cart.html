@@ -1,0 +1,353 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="cart-container">
+
+    <h1 class="cart-title"></h1>
+
+
+
+    {% if logged_in_cart %}
+
+        {% if cart_items %}
+
+        <div class="cart-wrapper">
+
+
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                <div class="cart-card">
+
+                    <img
+                        src="{{ item.product.image.url }}"
+                        alt="{{ item.product.name }}"
+                        class="cart-img"
+                    >
+
+
+                    <div class="cart-info">
+
+                        <h2 class="cart-product-name">
+                            {{ item.product.name }}
+                        </h2>
+
+
+                        <p class="cart-price">
+                            ₹{{ item.product.price }}
+                        </p>
+
+
+
+
+
+<div class="cart-actions">
+
+    <div class="quantity-control">
+
+        <span>Quantity:</span>
+
+        <form method="POST"
+              action="{% url 'update_cart_quantity' item.product.id 'decrease' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="quantity-btn"
+                    {% if item.quantity <= 1 %}disabled{% endif %}>
+                −
+            </button>
+        </form>
+
+        <strong>{{ item.quantity }}</strong>
+
+        <form method="POST"
+              action="{% url 'update_cart_quantity' item.product.id 'increase' %}">
+            {% csrf_token %}
+            <button type="submit" class="quantity-btn">
+                +
+            </button>
+        </form>
+
+    </div>
+
+    <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+    {% csrf_token %}
+    <button type="submit" class="remove-btn">
+        🗑️ Remove
+    </button>
+</form>
+
+</div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+
+
+            <div class="cart-summary">
+
+                <h2 class="summary-title">
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span>
+                        ₹{{ total }}
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span class="free-text">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <hr>
+
+
+                <div class="summary-row total-row">
+
+                    <span>Total</span>
+
+                    <span>
+                        ₹{{ total }}
+                    </span>
+
+                </div>
+
+
+                <a href="{% url 'checkout' %}?source=cart">
+
+                    <button class="checkout-btn">
+                        Proceed To Checkout →
+                    </button>
+
+                </a>
+
+
+
+                <form method="POST" action="{% url 'clear_cart' %}"
+                      onsubmit="return confirm('Are you sure you want to clear your cart?')">
+                    {% csrf_token %}
+                    <button type="submit" class="clear-btn">
+                        🗑️ Clear Cart
+                    </button>
+                </form>
+
+
+
+                <a
+                    href="{% url 'products' %}"
+                    class="continue-shopping"
+                >
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <h2>
+                    Your Cart is Empty
+                </h2>
+
+                <p>
+                    Looks Like You Haven't Added Anything Yet.
+                </p>
+
+                <a href="{% url 'products' %}">
+
+                    <button class="shop-now-btn">
+                        Shop Now →
+                    </button>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+
+    {% else %}
+
+        {% if cart_products %}
+
+        <div class="cart-wrapper">
+
+
+            <div class="cart-items">
+
+                {% for product in cart_products %}
+
+                <div class="cart-card">
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        class="cart-img"
+                    >
+
+
+                    <div class="cart-info">
+
+                        <h2 class="cart-product-name">
+                            {{ product.name }}
+                        </h2>
+
+
+                        <p class="cart-price">
+                            ₹{{ product.price }}
+                        </p>
+
+
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+
+            <div class="cart-summary">
+
+                <h2 class="summary-title">
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span>
+                        ₹{{ total }}
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span class="free-text">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <hr>
+
+
+                <div class="summary-row total-row">
+
+                    <span>Total</span>
+
+                    <span>
+                        ₹{{ total }}
+                    </span>
+
+                </div>
+
+
+                <a href="{% url 'checkout' %}">
+
+                    <button class="checkout-btn">
+                        Proceed To Checkout →
+                    </button>
+
+                </a>
+
+
+
+                <form method="POST" action="{% url 'clear_cart' %}"
+                      onsubmit="return confirm('Are you sure you want to clear your cart?')">
+                    {% csrf_token %}
+                    <button type="submit" class="clear-btn">
+                        🗑️ Clear Cart
+                    </button>
+                </form>
+
+
+
+                <a
+                    href="{% url 'products' %}"
+                    class="continue-shopping"
+                >
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <h2>
+                    Your Cart is Empty
+                </h2>
+
+                <p>
+                    Looks Like You Haven't Added Anything Yet.
+                </p>
+
+                <a href="{% url 'products' %}">
+
+                    <button class="shop-now-btn">
+                        Shop Now →
+                    </button>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

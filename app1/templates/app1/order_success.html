@@ -1,0 +1,45 @@
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<div class="container text-center py-5">
+
+<h1 class="display-3 text-success">
+✅
+</h1>
+
+<h2 class="mb-3">
+Order Placed Successfully!
+</h2>
+
+<p class="lead">
+Thank you for shopping with us.
+</p>
+
+
+
+<p>
+Your demo order has been recorded successfully.
+</p>
+
+<p class="text-muted">
+This is a portfolio demonstration only. No real payment,
+purchase, shipping or delivery will take place.
+</p>
+
+<p>
+<strong>Demo Order ID:</strong> #{{ order.id }}
+</p>
+
+
+
+
+
+
+<a href="{% url 'products' %}" class="btn btn-dark mt-4">
+Continue Shopping
+</a>
+
+</div>
+
+{% endblock %}

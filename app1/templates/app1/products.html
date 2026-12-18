@@ -1,0 +1,102 @@
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+<div class="products-section">
+
+    <h1 class="products-title">Our Products</h1>
+
+
+    <div class="search-container">
+
+        <form action="{% url 'products' %}" method="GET">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search products..."
+                value="{{ query }}"
+            >
+
+            <button type="submit">
+                🔎 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="products-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+
+            <a href="{% url 'product_detail' product.id %}">
+
+                <div class="product-image">
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+
+                </div>
+
+            </a>
+
+
+
+            <div class="product-info">
+
+                <a
+                    href="{% url 'product_detail' product.id %}"
+                    style="text-decoration:none;"
+                >
+
+                    <h3>{{ product.name }}</h3>
+
+                </a>
+
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+
+
+
+<form method="POST" action="{% url 'add_to_cart' product.id %}">
+    {% csrf_token %}
+    <button type="submit">
+        🛒 Add To Cart
+    </button>
+</form>
+
+<form method="POST" action="{% url 'add_to_wishlist' product.id %}">
+    {% csrf_token %}
+    <button type="submit" style="margin-top:10px;">
+        ❤️ Wishlist
+    </button>
+</form>
+
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p style="text-align:center; font-size:20px;">
+            No products found
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
