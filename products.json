@@ -1,0 +1,218 @@
+[
+{
+  "model": "app1.product",
+  "pk": 1,
+  "fields": {
+    "name": "MacBook Air 13' M5",
+    "category": "electronics",
+    "price": 120000,
+    "image": "products/Image_23-05-26_at_5.14PM.jpeg",
+    "description": "Apple 2026 MacBook Air 13″ Laptop with M5 chip: AI and Apple Intelligence, 34.46 cm (13.6″) Liquid Retina Display, 16GB Unified Memory, 512GB SSD Storage, 12MP Center Stage Camera, Touch ID; Sky Blue",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 2,
+  "fields": {
+    "name": "Minimal T-Shirt",
+    "category": "fashion",
+    "price": 799,
+    "image": "products/fMinimal_T-Shirt.jpeg",
+    "description": "The Minimal T-Shirt for Men Designed by Shopify",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 3,
+  "fields": {
+    "name": "Sneakers",
+    "category": "fashion",
+    "price": 2499,
+    "image": "products/Sneakers.avif",
+    "description": "The best Sneakers for Men just for 2499.",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 4,
+  "fields": {
+    "name": "Smart Watch",
+    "category": "electronics",
+    "price": 3999,
+    "image": "products/Smart_Watch.avif",
+    "description": "Unisex Smart Watch at Best Price only on Shopify.",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 5,
+  "fields": {
+    "name": "Classic Watch For Women",
+    "category": "fashion",
+    "price": 1900,
+    "image": "products/Classic_Watch.jpg",
+    "description": "NIBOSI Watches for Woman Analog Quartz Stainless Steel Diamond Rose Gold Green Small Dial Women Watches Classic Wrist Watch Date Waterproof",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 6,
+  "fields": {
+    "name": "Panasonic 1.5 Ton Smart Split AC",
+    "category": "electronics",
+    "price": 47989,
+    "image": "products/Ac.webp",
+    "description": "Panasonic 1.5 Ton 5 Star,New Star rated, Premium WiFi Inverter Smart Split AC (DustBuster Tech, Matter Enabled, AI, Higher Airflow, Copper Cond., 8in1 Convertible,4-Way,PM0.1 Filter,CS/CU-NU18BKY5WX,White)",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 7,
+  "fields": {
+    "name": "Godrej 185 L Single Door Refrigerator",
+    "category": "electronics",
+    "price": 15690,
+    "image": "products/61nnjsugTDL._SL1500_.jpg",
+    "description": "Godrej 185 L 4 Star Rating| 5 Years Comprehensive Warranty | Toughened Glass Shelves | 24 Day Farm Freshness| Jumbo Vegetable Tray | Single Door Refrigerator (RD 195DN TAI MN BL, Marine Blue)",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 8,
+  "fields": {
+    "name": "Xiaomi 138 cm (55 inch) Ultra HD 4K Smart TV",
+    "category": "other",
+    "price": 37999,
+    "image": "products/Xiaomi.jpg",
+    "description": "Xiaomi 138 cm (55 inch) FX Pro QLED Ultra HD 4K Smart Fire TV L55MB-FPIN.",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 9,
+  "fields": {
+    "name": "Nikon D850 Digital SLR Camera",
+    "category": "electronics",
+    "price": 203986,
+    "image": "products/Nikon_Camera.jpg",
+    "description": "Nikon D850 45.7MP Digital SLR Camera (Black) with AF-S Nikkor 24-120mm F/4G ED VR Lens and 64GB Memory Card",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 10,
+  "fields": {
+    "name": "ZENEME Gold and Bangles & Necklace Set for Women",
+    "category": "fashion",
+    "price": 130000,
+    "image": "products/gold.jpg",
+    "description": "ZENEME Gold Expensive Looking Bangles & Necklace Set for Women",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 11,
+  "fields": {
+    "name": "Avarion Luxe 4 Seater Sofa Set",
+    "category": "home_essentials",
+    "price": 50000,
+    "image": "products/Sofa.jpg",
+    "description": "Avarion Luxe Velvet Suede Fabric 4 Seater RHS L Shape Sofa Set | with 2 Ottoman & Modular Lounger | Comfortable & Spacious Seating | Modern Sofa Set for Living Room – Light Grey",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 12,
+  "fields": {
+    "name": "Cherry Blossom Grove Wall Art Painting",
+    "category": "home_essentials",
+    "price": 10000,
+    "image": "products/paint.jpg",
+    "description": "PAPER PLANE DESIGN Cherry Blossom Grove Wall Art – Vintage Japanese Sakura Painting in Luxury Gold Frame, Ready to Hang, Large HD Canvas Print for Living Room, Wall Decor – 2 Ft x 4 Ft. (B)",
+    "created_at": "2026-08-13T11:29:07.013Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 13,
+  "fields": {
+    "name": "Iphone 17",
+    "category": "electronics",
+    "price": 82900,
+    "image": "products/Iphone-17.jpg",
+    "description": "Apple iPhone 17 256 GB: 15.93 cm (6.3″) Display with Promotion, A19 Chip, Center Stage Front Camera for Smarter Group Selfies, Improved Scratch Resistance, All-Day Battery Life; Lavender",
+    "created_at": "2026-08-18T13:31:07.457Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 14,
+  "fields": {
+    "name": "Samsung Galaxy S25 Ultra 5G",
+    "category": "electronics",
+    "price": 119000,
+    "image": "products/Samsung.jpg",
+    "description": "Samsung Galaxy S25 Ultra 5G AI Smartphone (Titanium Whitesilver, 12GB RAM, 256GB Storage), 200MP Camera, S Pen Included, Long Battery Life",
+    "created_at": "2026-08-18T13:33:03.602Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 15,
+  "fields": {
+    "name": "Washing Machine & Dryer",
+    "category": "electronics",
+    "price": 21900,
+    "image": "products/Washing_machine.jpg",
+    "description": "IFB 5.5 Kg Dryer Only, Fully Automatic Front Load, Refresh Cycle, Knob Control, Wall Mountable (Turbo Dry, Anti-Crease, Germ-Free Drying, White)",
+    "created_at": "2026-08-18T13:35:06.657Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 16,
+  "fields": {
+    "name": "Electric Scooter",
+    "category": "electronics",
+    "price": 48500,
+    "image": "products/Electric_Scooter__I0xtaAA.jpg",
+    "description": "AMO Electric Scooter Single Light Lead Acid Low Speed -25kmph Range - 60-70 Km Non RTO in Grey with Portable Charger Ex-Showroom (Grey)",
+    "created_at": "2026-08-18T13:45:29.848Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 17,
+  "fields": {
+    "name": "Sony Wireless Headphones With Mic",
+    "category": "accessories",
+    "price": 9890,
+    "image": "products/SOny.jpg",
+    "description": "Sony WH-CH720N, Wireless Over Ear Active Noise Cancellation Headphones with Mic, Up to 50 Hours Playtime, Multi-Point Connection, App Support, AUX & Voice Assistant Support for Mobile Phones (White)",
+    "created_at": "2026-08-18T13:47:57.193Z"
+  }
+},
+{
+  "model": "app1.product",
+  "pk": 18,
+  "fields": {
+    "name": "Silk Kurti with Sharara % Dupatta",
+    "category": "fashion",
+    "price": 999,
+    "image": "products/Dress.jpg",
+    "description": "Anveri Textiles Premium Silk Embroidered Kurti with Sharara & Dupatta | Elegant Ethnic Wear for Women | Festive & Party Outfit",
+    "created_at": "2026-08-18T13:49:30.440Z"
+  }
+}
+]
