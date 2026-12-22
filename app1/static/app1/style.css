@@ -846,6 +846,9 @@ img {
 
 
 
+
+/* LOGIN & REGISTER - MOBILE ONLY */
+
 @media (max-width: 576px) {
 
     .auth-section {
@@ -853,13 +856,11 @@ img {
         min-height: auto !important;
     }
 
-    .auth-section .container {
-        padding-left: 5px;
-        padding-right: 5px;
-    }
-
     .auth-section .auth-card {
+        padding: 0 !important;
+        width: 100%;
         border-radius: 16px;
+        overflow: hidden;
     }
 
     .auth-section .auth-left {
